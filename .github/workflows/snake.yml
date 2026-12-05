@@ -1,5 +1,11 @@
 name: Generate contribution snake
 
+# Write permission is required: the publish step pushes the SVGs to the
+# `output` branch. Without this the run fails with git exit 128
+# (run 47531554870, 5 Dec 2026) — the 3D workflow has this block and works.
+permissions:
+  contents: write
+
 on:
   schedule:
     - cron: "0 18 * * *"   # 00:00 IST daily
